@@ -1,0 +1,180 @@
+FINAL
+
+🌐 Shiva Sadhana – E-Commerce Style Website
+
+🔹 Core Tech & Deployment
+	•	Pure HTML, CSS, JavaScript (no backend).
+	•	localStorage used for data persistence (users, products, bookings, admin content).
+	•	Fully responsive (mobile + desktop).
+	•	Smooth transitions & animations (modals, grids, CRUD).
+	•	Deployable directly on Netlify.
+
+⸻
+
+🔹 Pages (Frontend Routing)
+	•	/ → Homepage (already built at againbhakti.netlify.app, unchanged)
+	•	/store.html → Store listing + product detail
+	•	/travel.html → Travel packages listing
+	•	/accommodation.html → Accommodation listings (with multiple pictures per accommodation, switchable by user)
+	•	/shraddha-kriya.html → Shraddha Kriya packages
+	•	/admin.html → Admin panel
+	•	/login.html → User login & signup
+	•	/account.html → User dashboard / booking history
+
+Footer Pages (with navbar + footer):
+	•	/about.html (About Us → reference: About Us page from shivasadhana.in/about-us)
+	•	/squad.html (Sadhana Squad → reference: Squad page from shivasadhana.in/squad)
+	•	/articles.html (Articles → reference: Articles page from shivasadhana.in/articles)
+	•	/privacy.html (Privacy Policy → reference: Privacy page from shivasadhana.in/privacy-policy)
+	•	/refund.html (Refund Policy → reference: Refund page from shivasadhana.in/refund-policy)
+	•	/terms.html (Terms & Conditions → reference: Terms page from shivasadhana.in/terms-and-conditions)
+
+⸻
+
+🔹 Homepage
+	•	Keep current homepage design exactly as it is (againbhakti.netlify.app).
+	•	Only footer links connect to new pages.
+
+⸻
+
+🔹 Store / Travel / Accommodation / Shraddha Kriya Pages
+	•	Responsive grid layout for cards.
+	•	Each item has: image(s), title, price, short description, “Send Enquiry” button.
+	•	Clicking enquiry → opens modal popup form.
+	•	Accommodation: users can cycle through all uploaded pictures one by one (slideshow/carousel).
+
+⸻
+
+🔹 Enquiry / Booking Popup
+	•	Universal modal (shadow + rounded edges, fade animation).
+	•	Fields: Full Name, Email, Phone (prefilled if logged in), optional Message.
+	•	Auto-fill section-specific details:
+	•	Store: Product name, qty, price.
+	•	Travel: Destination, no. of travellers, date picker.
+	•	Accommodation: Name, location, date-range, nights, price.
+	•	Shraddha Kriya: Package name, price.
+
+On Submit:
+👉 Save booking in localStorage (linked to logged-in user).
+👉 Also save in adminEnquiries collection.
+👉 Trigger WhatsApp API with pre-filled message:
+
+https://api.whatsapp.com/send?phone=9775137545&text=New Enquiry from {FullName} ({Email}, {Phone}).
+Type: {Store/Travel/etc}. Details: {...}. Message: {message}.
+— Site: shivasadhana.in
+
+🔹 Enquiry Status Badges
+	•	Controlled only by Admin.
+	•	Status options (with color + text):
+	•	🔴 Pending (red)
+	•	🟡 On Touch (yellow)
+	•	🟢 Confirm (green)
+	•	Shown in:
+	•	Admin dashboard (status dropdown)
+	•	User /account.html history
+
+⸻
+
+🔹 User System
+	•	Signup → name, email, phone, password → saved to localStorage.
+	•	Login → validates against localStorage.
+	•	After login → redirect to /account.html.
+	•	Account Page shows:
+	•	Tabs for Store Orders, Travel, Accommodation, Shraddha Kriya.
+	•	Each entry: item details, date, current status badge, “Re-send WhatsApp” button, cancel option.
+
+⸻
+
+🔹 Admin Panel
+	•	Demo credentials:
+	•	Email: shivaadmin@gmail.com
+	•	Password: Shiva@admin777
+	•	Features (all CRUD stored in localStorage):
+👉 Homepage Banner Editor (change image + text)
+👉 Products (Store) – CRUD with image upload (URL/base64), name, price, qty, description
+👉 Travel Packages – CRUD with title, location, price, description, images
+👉 Accommodations – CRUD with name, location, pricePerNight, multiple images, details
+👉 Shraddha Kriya – CRUD with title, duration, price, description
+👉 Enquiries Management – View all enquiries, update status (Pending / On Touch / Confirm)
+👉 Sadhana Squad Messages – New section where customers can send “Join the Team” messages. Admin sees submissions in dashboard.
+	•	UI: tables with edit/delete, modals for form, preview updates instantly.
+
+⸻
+
+🔹 Footer Section
+	•	Responsive HTML/CSS/JS footer with 4 columns (desktop) / single column (mobile).
+	•	Background: deep purple/blue.
+	•	Headings: golden yellow.
+	•	Font: Montserrat.
+
+Column 1 (Brand):
+	•	Title: “SHIVA SADHANA” (bold, golden)
+	•	Tagline: “Your Spiritual Partner. Connecting faith, culture, and travel experiences together.”
+
+Column 2 (Head Office):
+HEAD OFFICE
+B 37/171, Birdopur, Dr. Usha Gupta Lane, Mahmoorganj,
+Varanasi – 221010, Uttar Pradesh, India
+
+Column 3 (Quick Links):
+	•	About Us
+	•	Sadhana Squad
+	•	Articles
+	•	Privacy Policy
+	•	Refund Policy
+	•	Terms And Conditions
+
+(Hover animation with color change.)
+
+Column 4 (Stay Updated):
+	•	Email input (Your email address)
+	•	Golden “SUBSCRIBE” button
+	•	Contact email: team@shivasadhana.in
+	•	Golden “Call Now” button
+
+Extra:
+	•	Thin divider + copyright:
+©️ 2025 Shiva Sadhana. All rights reserved.
+	•	Small fixed back-to-top button (blue with white arrow, smooth scroll).
+	•	JS for email validation + scroll-to-top.
+
+⸻
+
+🔹 Data Models (localStorage JSON)
+users: [{id, name, email, phone, passwordHash}]
+admin: {email, pass}
+products: [{id, name, price, qty, image, desc}]
+travels: [{id, title, location, price, desc, images}]
+accommodations: [{id, name, location, pricePerNight, images[], details}]
+shraddhaPackages: [{id, title, price, duration, desc}]
+enquiries: [{id, userId, type, itemId, itemSnapshot, contact, date, status, message}]
+squadMessages: [{id, userId|null, name, email, phone, message, date}]
+
+🔹 References for Content
+
+NAVBAR refernse content link :
+
+	logo 
+	•	Store → shivasadhana.in/store
+	•	Travel → shivasadhana.in/travel
+	•	Accommodation → shivasadhana.in/available-accommodations
+	•	Shraddha Kriya → shivasadhana.in/shraddha-kriya
+
+FOOTER referse content link :
+
+	•	About Us → shivasadhana.in/about-us
+	•	Squad → shivasadhana.in/squad
+	•	Articles → shivasadhana.in/articles
+	•	Privacy Policy → shivasadhana.in/privacy-policy
+	•	Refund Policy → shivasadhana.in/refund-policy
+	•	Terms & Conditions → shivasadhana.in/terms-and-conditions
+
+⸻
+
+🔹 UI / UX details
+	•	One universal modal for enquiry forms.
+	•	Responsive grid cards for listings.
+	•	Smooth animations for modals, CRUD, list updates.
+	•	Validation + error messages for forms.
+	•	Accessible markup with ARIA labels.
+	•	Provide sample seed data if localStorage empty.
